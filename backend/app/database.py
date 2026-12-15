@@ -13,6 +13,7 @@ import time
 from collections.abc import Generator
 
 from sqlalchemy import create_engine, event
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
@@ -45,7 +46,8 @@ def create_app_engine(database_url: str):
             cursor.close()
     else:
         # PostgreSQL / Neon Pooled Configuration
-        connect_args["sslmode"] = "require"
+        host = make_url(database_url).host
+        connect_args["sslmode"] = "disable" if host in {"localhost", "127.0.0.1", "::1"} else "require"
         # Disable prepared statements for PgBouncer transaction pooling mode in psycopg 3
         connect_args["prepare_threshold"] = None
 

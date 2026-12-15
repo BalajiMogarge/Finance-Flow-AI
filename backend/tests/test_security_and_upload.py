@@ -41,6 +41,7 @@ class SecurityAndUploadTests(unittest.TestCase):
             future=True,
         )
         self._orig_engine = database.engine
+        self._orig_session_local = database.SessionLocal
         database.engine = self.test_engine
         database.SessionLocal = database.sessionmaker(
             bind=self.test_engine,
@@ -57,6 +58,8 @@ class SecurityAndUploadTests(unittest.TestCase):
                 yield db
             finally:
                 db.close()
+
+        app.dependency_overrides[database.get_db] = _override_get_db
 
         # Isolate upload dir
         import tempfile
@@ -78,6 +81,7 @@ class SecurityAndUploadTests(unittest.TestCase):
             shutil.rmtree(self._temp_dir, ignore_errors=True)
 
         database.engine = self._orig_engine
+        database.SessionLocal = self._orig_session_local
         self.test_engine.dispose()
         app.dependency_overrides.pop(database.get_db, None)
         if TEST_DB_PATH.exists():
