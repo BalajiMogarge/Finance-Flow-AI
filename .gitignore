@@ -1,15 +1,19 @@
 # ---------- Python ----------
+.venv/
 backend/.venv/
 **/__pycache__/
 *.pyc
 .pytest_cache/
 backend/.pytest_cache/
+.ruff_cache/
+backend/.ruff_cache/
 
 # ---------- Node.js ----------
+node_modules/
 frontend/node_modules/
+.next/
 frontend/.next/
 frontend/out/
-node_modules/
 
 # ---------- Database ----------
 *.db
@@ -30,13 +34,13 @@ dist/
 
 # ---------- Environment ----------
 .env
-.env.*
+.env*
 !.env.example
 backend/.env
-backend/.env.*
+backend/.env*
 !backend/.env.example
 frontend/.env
-frontend/.env.*
+frontend/.env*
 !frontend/.env.example
 *.env.local
 
