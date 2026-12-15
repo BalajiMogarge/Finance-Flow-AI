@@ -1,6 +1,6 @@
 # Finance Flow AI - Backend Service
 
-High-performance, containerized FastAPI backend for invoice verification, extraction, and automated financial audit workflows. Engineered for low-memory environments (such as Render 512 MB free tier) and offline local backups.
+High-performance, containerized FastAPI backend for invoice verification, extraction, and automated financial audit workflows. Engineered for low-memory environments (such as Render 512 MB free tier) and local SQLite development.
 
 ## Architecture & Technology Stack
 
@@ -14,7 +14,7 @@ High-performance, containerized FastAPI backend for invoice verification, extrac
 
 ## Running Locally
 
-### Option A: Direct Python (No Docker, Offline Ready)
+### Option A: Direct Python (Local SQLite)
 
 1. Create and activate a virtual environment:
    ```bash

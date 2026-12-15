@@ -1,6 +1,6 @@
-# Finance Flow AI — API Reference
+# Finance Flow AI — API Reference (v2.1.0)
 
-The Finance Flow AI backend is powered by FastAPI, exposing REST endpoints with JSON payloads, multipart uploads, JWT Bearer authentication, and rate limiting.
+The Finance Flow AI backend (API `v2.1.0`) is powered by FastAPI, exposing REST endpoints with JSON payloads, multipart uploads, JWT Bearer authentication, and rate limiting.
 
 - **Base URL (Local)**: `http://localhost:8000`
 - **Base URL (Production)**: `https://<your-service>.onrender.com`
@@ -30,35 +30,35 @@ When rate limits are exceeded, the API returns HTTP 429:
 
 ## 2. Health & Readiness Probes
 
-### GET `/health`
-Instant lightweight liveness check (does not query the database or load models).
+### GET `/api/health`
+Instant lightweight liveness check (does not query the database or load models). Also aliased at `/health`.
 
 **Response (200 OK):**
 ```json
 {
-  "status": "healthy",
-  "version": "1.0.0",
-  "timestamp": "2026-10-12T18:00:00.000000Z"
+  "status": "ok"
 }
 ```
 
-### GET `/health/ready`
-Deep readiness probe verifying that Neon PostgreSQL is reachable and the OCR model engine is loaded into memory.
+### GET `/api/health/ready`
+Deep readiness probe verifying that the database is reachable and the OCR model engine is loaded into memory. Also aliased at `/health/ready`.
 
 **Response (200 OK):**
 ```json
 {
   "status": "ready",
   "database": "connected",
-  "ocr_model": "loaded"
+  "ocr": "loaded",
+  "storage": "s3"
 }
 ```
 
 **Response (503 Service Unavailable):**
 ```json
 {
-  "status": "unhealthy",
-  "detail": "Database connection failed"
+  "status": "not_ready",
+  "database": "unreachable",
+  "ocr": "unloaded"
 }
 ```
 
