@@ -31,8 +31,9 @@ class TestPostgreSQLCompatibility:
 
     def test_schema_tables_exist(self):
         """Verify all core tables exist in PostgreSQL."""
-        from app.database import engine
         from sqlalchemy import inspect
+
+        from app.database import engine
 
         inspector = inspect(engine)
         tables = inspector.get_table_names()
@@ -43,8 +44,9 @@ class TestPostgreSQLCompatibility:
 
     def test_indexes_exist(self):
         """Verify required compound and unique indexes exist on invoices table."""
-        from app.database import engine
         from sqlalchemy import inspect
+
+        from app.database import engine
 
         inspector = inspect(engine)
         indexes = {i["name"] for i in inspector.get_indexes("invoices")}
