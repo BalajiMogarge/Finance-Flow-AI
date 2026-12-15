@@ -10,11 +10,12 @@ from unittest.mock import patch
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BACKEND_DIR))
 
+from fastapi.testclient import TestClient
+
 from app import database
 from app.auth import hash_password, verify_password
 from app.database import Base
 from app.main import app
-from fastapi.testclient import TestClient
 
 TEST_DB_PATH = BACKEND_DIR / "test_security.db"
 TEST_DATABASE_URL = f"sqlite:///{TEST_DB_PATH.as_posix()}"
@@ -40,6 +41,7 @@ class SecurityAndUploadTests(unittest.TestCase):
             future=True,
         )
         self._orig_engine = database.engine
+        self._orig_session_local = database.SessionLocal
         database.engine = self.test_engine
         database.SessionLocal = database.sessionmaker(
             bind=self.test_engine,
@@ -56,6 +58,8 @@ class SecurityAndUploadTests(unittest.TestCase):
                 yield db
             finally:
                 db.close()
+
+        app.dependency_overrides[database.get_db] = _override_get_db
 
         # Isolate upload dir
         import tempfile
@@ -77,6 +81,7 @@ class SecurityAndUploadTests(unittest.TestCase):
             shutil.rmtree(self._temp_dir, ignore_errors=True)
 
         database.engine = self._orig_engine
+        database.SessionLocal = self._orig_session_local
         self.test_engine.dispose()
         app.dependency_overrides.pop(database.get_db, None)
         if TEST_DB_PATH.exists():

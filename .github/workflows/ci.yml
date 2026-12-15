@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, production-hardening, render-demo-ready, feature/demo-ui-redesign, feature/render-verification-and-limits]
+    branches: [main]
   pull_request:
-    branches: [main, production-hardening, render-demo-ready, feature/render-verification-and-limits]
+    branches: [main]
 
 jobs:
   backend-ci:
