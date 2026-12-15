@@ -122,7 +122,7 @@ docker compose up --build
 
 ## Live Demo
 
-- **Web App**: `<your-vercel-url>` *(placeholder — add your deployed Vercel URL)*
+- **Web App**: `https://finance-flow-ai-beta.vercel.app/`
 
 > **Note:** The backend runs on Render's free tier and spins down after inactivity; the initial request after idle may take ~45–60 seconds to wake up.
 
